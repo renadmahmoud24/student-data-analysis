@@ -173,47 +173,55 @@ def get_min_mark_student(data):
     return worst_name, worst_mark
 # ========== Main program ==========
 # 1. Read the data
-path = "student_data.txt"
-data = readstudent_data(path)
+try:
+    path = "student_data.txt"
+    data = readstudent_data(path)
 
-# 2. Combine all marks into one list
-all_marks = []
-for marks in data.values():
-    all_marks += marks
+    # 2. Combine all marks into one list
+    all_marks = []
+    for marks in data.values():
+        all_marks += marks
 
-# 3. Calculate the results
-max_mark_name, max_mark_value = get_max_mark_student(data)
-max_avg_name, max_avg_value = get_max_avg_student(data)
-min_mark_name, min_mark_value = get_min_mark_student(data)
-min_avg_name, min_avg_value = get_min_avg_student(data)
-quartiles = calculate_quartiles(all_marks)
+    # 3. Calculate the results
+    max_mark_name, max_mark_value = get_max_mark_student(data)
+    max_avg_name, max_avg_value = get_max_avg_student(data)
+    min_mark_name, min_mark_value = get_min_mark_student(data)
+    min_avg_name, min_avg_value = get_min_avg_student(data)
+    quartiles = calculate_quartiles(all_marks)
 
-# 4. Build the output dictionary
-dict_output = {
-    "MaxValue": {
-        "student_name": max_mark_name,
-        "value": max_mark_value
-    },
-    "MaxAvg": {
-        "student_name": max_avg_name,
-        "value": max_avg_value
-    },
-    "MinValue": {
-        "student_name": min_mark_name,
-        "value": min_mark_value
-    },
-    "MinAvg": {
-        "student_name": min_avg_name,
-        "value": min_avg_value
-    },
-    "standard_deviation": get_standard_deviation(all_marks),
-    "Q1": quartiles["Q1"],
-    "Q2": quartiles["Q2"],
-    "Q3": quartiles["Q3"],
-    "IQR": quartiles["IQR"],
-    "most_freq_value": get_most_frequent_value(all_marks)
-}
+    # 4. Build the output dictionary
+    dict_output = {
+        "MaxValue": {
+            "student_name": max_mark_name,
+            "value": max_mark_value
+        },
+        "MaxAvg": {
+            "student_name": max_avg_name,
+            "value": max_avg_value
+        },
+        "MinValue": {
+            "student_name": min_mark_name,
+            "value": min_mark_value
+        },
+        "MinAvg": {
+            "student_name": min_avg_name,
+            "value": min_avg_value
+        },
+        "standard_deviation": get_standard_deviation(all_marks),
+        "Q1": quartiles["Q1"],
+        "Q2": quartiles["Q2"],
+        "Q3": quartiles["Q3"],
+        "IQR": quartiles["IQR"],
+        "most_freq_value": get_most_frequent_value(all_marks)
+    }
 
-# 5. Export to JSON
-with open("output.json", "w") as f:
-    json.dump(dict_output, f, indent=4)
+    # 5. Export to JSON
+    with open("output.json", "w") as f:
+        json.dump(dict_output, f, indent=4)
+        print("Results saved to output.json")
+except FileNotFoundError:
+    print("File not found:", path)
+except ValueError as e:
+    print("Invalid mark in file:", e)
+except Exception as e:
+    print("Unexpected error:", e)
