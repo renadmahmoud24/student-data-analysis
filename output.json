@@ -1,0 +1,24 @@
+{
+    "MaxValue": {
+        "student_name": "Mahmoud",
+        "value": 100
+    },
+    "MaxAvg": {
+        "student_name": "Mahmoud",
+        "value": 97.71428571428571
+    },
+    "MinValue": {
+        "student_name": "Youssef",
+        "value": 50
+    },
+    "MinAvg": {
+        "student_name": "Mahdi",
+        "value": 58.625
+    },
+    "standard_deviation": 14.826558940453598,
+    "Q1": 64,
+    "Q2": 75,
+    "Q3": 89,
+    "IQR": 25,
+    "most_freq_value": 60
+}
